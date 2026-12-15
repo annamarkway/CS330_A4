@@ -2,6 +2,11 @@ package edu.oop.guild.strategy;
 
 import edu.oop.guild.model.DeliveryRequest;
 
+/**
+ * Express pricing: a high base fee and a higher charge per league for
+ * speed, plus a larger fragile surcharge. Package type does not change
+ * the price.
+ */
 public class ExpressDeliveryStrategy implements DeliveryCostStrategy {
 
 	@Override 
@@ -9,12 +14,9 @@ public class ExpressDeliveryStrategy implements DeliveryCostStrategy {
 		if (request == null) {
 			throw new NullPointerException();
 		}
-		int estimatedCoins = 14 + request.getWeightKg() * 4 + request.getDistanceLeagues() * 4;
-		estimatedCoins += switch(request.getPackageType()) {
-			case FOOD -> 0;
-			case POTION -> 5;
-			case ARTIFACT -> 17;
-		};
+		// Base fee, plus a charge per kilogram and per league.
+		int estimatedCoins = 25 + request.getWeightKg() * 2 + request.getDistanceLeagues() * 4;
+		// Rushing a fragile package costs extra.
 		if (request.isFragile()) {
 			estimatedCoins += 10;
 		}
