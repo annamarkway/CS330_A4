@@ -4,8 +4,7 @@ import edu.oop.guild.model.DeliveryRequest;
 
 /**
  * Careful-handling pricing: higher base fee and higher weight and
- * distance rates than standard, with the same package-type and
- * fragile surcharges.
+ * distance rates than standard, plus a surcharge for potions and artifacts.
  */
 public class CarefulDeliveryStrategy implements DeliveryCostStrategy {
 
@@ -22,10 +21,6 @@ public class CarefulDeliveryStrategy implements DeliveryCostStrategy {
 			case POTION -> 5;
 			case ARTIFACT -> 17;
 		};
-		// Fragile packages need extra care.
-		if (request.isFragile()) {
-			estimatedCoins += 5;
-		}
 		return estimatedCoins;
 	}
 }
