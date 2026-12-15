@@ -2,6 +2,7 @@ package edu.oop.guild.creature;
 
 import edu.oop.guild.model.RealmType;
 
+/** Sky realm courier: a strong dragon that can carry up to 80 kg. */
 public class CloudDragon implements Creature {
     @Override
     public String name() {

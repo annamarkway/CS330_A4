@@ -1,5 +1,6 @@
 package edu.oop.guild.model;
 
+/** The realms the guild delivers to, each with a display name. */
 public enum RealmType {
     SKY("Sky Kingdom"),
     UNDERGROUND("Underground Market");
@@ -10,6 +11,7 @@ public enum RealmType {
         this.displayName = displayName;
     }
 
+    /** @return the realm's display name, e.g. "Sky Kingdom" */
     public String displayName() {
         return displayName;
     }

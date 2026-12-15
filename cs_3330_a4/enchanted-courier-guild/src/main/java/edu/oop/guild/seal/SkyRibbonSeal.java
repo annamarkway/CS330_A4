@@ -2,6 +2,7 @@ package edu.oop.guild.seal;
 
 import java.util.Objects;
 
+/** Sky realm seal: frames the label with ☁ clouds. */
 public class SkyRibbonSeal implements PackageSeal {
     @Override
     public String apply(String label) {
