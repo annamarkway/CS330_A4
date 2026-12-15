@@ -1,5 +1,9 @@
 package edu.oop.guild.notification;
 
-public class NotificationChannel {
+import edu.oop.guild.model.DeliveryPlan;
 
+public interface NotificationChannel {
+	
+	public abstract String send(DeliveryPlan plan);
+	
 }
