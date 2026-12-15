@@ -2,7 +2,7 @@ package edu.oop.guild.notification;
 
 import edu.oop.guild.model.DeliveryPlan;
 
-public class OwlScrollNotificationAdapter {
+public class OwlScrollNotificationAdapter implements NotificationChannel {
 	
 	private final LegacyOwlScroll legacyOwlScroll;
 	
